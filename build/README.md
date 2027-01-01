@@ -1,15 +1,14 @@
-
 # Build
 
-Build the `themes` and `vendor` folders, and create the `markdown-viewer.zip` package:
+From the root of a disposable checkout, run one command for your target browser.
 
-```bash
-# pick a release tag
-git clone --depth 1 --branch 5.2 https://github.com/simov/markdown-viewer.git
-cd markdown-viewer/
-# build
-sh build/package.sh
-```
+| Command | Location of the manifest in `markdown-viewer.zip` |
+| --- | --- |
+| `sh build/package.sh chrome` | `markdown-viewer/manifest.json` |
+| `sh build/package.sh firefox` | `manifest.json` |
+
+A valid build removes the previous ZIP before compiling dependencies. A successful
+build also replaces `themes/`, `vendor/` and `manifest.json` in the checkout.
 
 ## Build Dependencies
 
@@ -17,6 +16,11 @@ sh build/package.sh
 - npm >= 10
 - git
 - zip
+
+## Packaging tests
+
+Run `node --test build/package.test.mjs` with `zip` and `unzip` installed. The tests
+use temporary fixtures and stub dependency tools, so they run offline.
 
 ## Markdown Viewer Dependencies
 
